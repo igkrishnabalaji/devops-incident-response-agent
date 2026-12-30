@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#0b292a">
+  <title>Incident Lab · Checkout API</title>
+  <script>
+    try {
+      if (localStorage.getItem("incident-lab-theme") === "dark") document.documentElement.dataset.theme = "dark";
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/assets/lab.css">
+  <script src="/assets/lab.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="shell bar">
+    <div class="brand">
+      <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+        <rect width="32" height="32" rx="9" fill="#adf3c4"/>
+        <path d="M5 17h6l3-9 4 16 3-10 2 3h4" fill="none" stroke="#074738" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+      Incident Lab
+    </div>
+    <span class="service" data-icon="layers">checkout-api</span>
+    <span class="sandbox"><i></i> Sandbox only</span>
+    <button id="theme" type="button" aria-label="Dark mode" aria-pressed="false" title="Switch to dark mode">
+      <span data-icon="moon"></span><span data-icon="sun"></span>
+    </button>
+  </div>
+  <div class="banner">
+    <svg id="wave" viewBox="0 0 940 180" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="line">
+          <stop stop-color="#50bda5" stop-opacity="0"/>
+          <stop offset=".37" stop-color="#4dbfa9" stop-opacity=".42"/>
+          <stop offset=".7" stop-color="#74efb7" stop-opacity=".95"/>
+          <stop offset="1" stop-color="#23a69d" stop-opacity=".52"/>
+        </linearGradient>
+        <pattern id="dots" width="16" height="16" patternUnits="userSpaceOnUse">
+          <circle cx="1" cy="1" r=".9" fill="#8dfbd0" opacity=".24"/>
+        </pattern>
+      </defs>
+      <rect width="940" height="180" fill="url(#dots)"/>
+      <g id="contours" stroke="url(#line)" fill="none"></g>
+    </svg>
+    <div class="shell heading">
+      <h1>Incident response</h1>
+      <div id="providers" aria-label="Configured integrations"></div>
+    </div>
+  </div>
+</header>
+<main class="shell">
+  <div role="alert" id="error" hidden></div>
+  <div id="warnings" hidden></div>
+  <div class="workspace">
+    <aside>
+      <form id="simulation" class="box">
+        <h2 data-icon="sliders">New simulation</h2>
+        <label for="scenario">Incident</label>
+        <select id="scenario" name="scenario">
+          <option value="deploy">Faulty deployment</option>
+          <option value="crash">Application crash</option>
+          <option value="cpu">High CPU usage</option>
+        </select>
+        <label for="mode">Change policy</label>
+        <select id="mode" name="mode">
+          <option value="review">Review every change</option>
+          <option value="diagnose">Read-only diagnosis</option>
+          <option value="auto">Auto-approve restarts</option>
+        </select>
+        <label for="fault">Extra failure</label>
+        <select id="fault" name="fault">
+          <option value="none">None</option>
+          <option value="timeout">First log read times out</option>
+          <option value="no_logs">Log collector offline</option>
+          <option value="persistent">Fix does not recover service</option>
+        </select>
+        <button class="primary" type="submit" id="run" data-icon="play">Run simulation</button>
+      </form>
+      <section class="box inbox" aria-label="Human review">
+        <div class="row">
+          <h2 data-icon="inbox">Pending reviews</h2>
+          <span class="badge" id="count" aria-live="polite">0</span>
+        </div>
+        <div id="queue" class="case-list"></div>
+      </section>
+      <section class="box history">
+        <h2 data-icon="history">Recent incidents</h2>
+        <div id="history" class="case-list"></div>
+      </section>
+    </aside>
+    <section id="investigation" aria-label="Investigation">
+      <div class="box empty">
+        <svg viewBox="0 0 310 105" width="310" aria-hidden="true">
+          <path d="M3 25H307M3 52H307M3 79H307M55 9V96M105 9V96M155 9V96M205 9V96M255 9V96" stroke="var(--border)"/>
+          <path d="M4 56H60L72 45 86 62 100 56H123L140 16 160 93 178 35 190 56H305" stroke="currentColor" stroke-width="3" fill="none" stroke-linejoin="round"/>
+          <circle cx="305" cy="56" r="5" fill="currentColor"/>
+        </svg>
+        <h2>Ready to investigate</h2>
+        <p>Run a simulation to see the agent choose tools, collect evidence and propose a change.</p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>

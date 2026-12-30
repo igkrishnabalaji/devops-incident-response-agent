@@ -1,0 +1,1 @@
+"""Local incident response lab."""
